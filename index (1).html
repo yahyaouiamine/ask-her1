@@ -1,0 +1,58 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مفاجأة لكِ</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(#120c2b,#2c1a4d 55%,#5a2a5e) fixed;color:#fdf0f4;font:1.15rem/2 Tajawal,sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:34rem;margin:auto;padding:3rem 1.3rem;position:relative}
+h1,h2{font-family:'Aref Ruqaa',serif;color:#ffd58a;line-height:1.6}h1{font-size:2.6rem;margin:0}
+.moon{width:90px;height:90px;border-radius:50%;margin:0 auto 1rem;box-shadow:-22px 12px 0 0 #ffd58a;transform:translateX(14px)}
+.row{display:flex;justify-content:center;gap:.6rem;direction:ltr}
+.row div{background:#ffffff14;border:1px solid #ffd58a55;border-radius:1rem 1rem .3rem .3rem;min-width:4.2rem;padding:.5rem}
+.row b{display:block;font-size:2rem;color:#ff9ebb}
+button{font:700 1.1rem Tajawal,sans-serif;border:0;border-radius:99px;padding:.7rem 1.6rem;background:#ff9ebb;color:#241345;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd58a;outline-offset:3px}
+#env{margin:2rem auto;width:16rem;height:10rem;background:#f7d9c4;border-radius:.6rem;position:relative;display:block;padding:0}
+#env:before{content:"";position:absolute;inset:0;background:#e9bba6;clip-path:polygon(0 0,100% 0,50% 62%)}
+#env span{position:absolute;top:45%;left:50%;translate:-50%;font-size:2.6rem}
+.card{background:#fff8ef;color:#3b2150;border-radius:1rem;padding:1.5rem;outline:2px dashed #d98aa4;outline-offset:-10px}
+.card h2{color:#8a2f5c}
+.line{text-align:right;border-right:2px solid #ffd58a;padding-right:1.2rem;margin:1rem 0}
+.line h3{margin:1.4rem 0 0;color:#ff9ebb}.line p{margin:0}
+#why{min-height:4rem;font-size:1.35rem}
+.h{position:fixed;top:-2rem;pointer-events:none;animation:fall 6s linear forwards}
+.s{position:fixed;width:3px;height:3px;background:#fff;border-radius:50%;animation:tw 3s infinite alternate}
+@keyframes fall{to{transform:translateY(110vh) rotate(220deg)}}@keyframes tw{to{opacity:.1}}
+@media(prefers-reduced-motion:reduce){.h{display:none}.s{animation:none}}
+</style></head><body><main>
+<div class="moon"></div>
+<h1>حبيبتي، هذه السماء لكِ</h1>
+<h2 id="t">باقي على 2027</h2>
+<div class="row" id="count"></div>
+<button id="env" aria-label="افتحي الرسالة"><span>💌</span></button>
+<p id="hint">اضغطي على الظرف</p>
+<div class="card" id="letter" hidden><h2>كل عام وأنتِ حبيبتي</h2>
+<p>بدأت حكايتنا في 15 أوت 2026، وها هي تعبر معنا إلى سنة جديدة.</p>
+<p>شكرًا على كل ضحكة، وكل حديث طويل، وكل مرة جعلتِ فيها يومي العادي مميزًا.</p>
+<p>لا أعدكِ بسنة بلا تعب، لكنني أعدكِ أنكِ لن تعيشي تعبها وحدكِ.</p>
+<h2>أنا معكِ، دائمًا ❤️</h2></div>
+<h2>معًا منذ</h2><div class="row" id="since"></div>
+<h2>حكايتنا</h2>
+<div class="line">
+<h3>15 أوت 2026</h3><p>اليوم الذي صرنا فيه «نحن».</p>
+<h3>خريف 2026</h3><p>تعلّمت أن صوتكِ يغيّر مزاج يومي.</p>
+<h3>ليلة رأس السنة</h3><p>أختاركِ من جديد.</p>
+<h3>2027</h3><p>صفحات بيضاء، نكتبها معًا.</p></div>
+<h2>لماذا أنتِ؟</h2><p id="why">اضغطي لتعرفي</p><button id="next">سبب آخر</button>
+<h2>أمنياتي لنا</h2>
+<p>أن تنجحي وتفتخري بنفسكِ 🎓<br>أن نضحك أكثر مما نقلق 😄<br>أن تقرّب الأيام المسافات 🤍</p>
+</main><script>
+const $=i=>document.getElementById(i);
+function boxes(el,ms){const s=Math.floor(ms/1000);el.innerHTML=[[s/86400,'يوم'],[s/3600%24,'ساعة'],[s/60%60,'دقيقة'],[s%60,'ثانية']].map(([v,n])=>'<div><b>'+Math.floor(v)+'</b>'+n+'</div>').join('')}
+function tick(){const now=Date.now(),left=new Date(2027,0,1)-now;boxes($('since'),Math.max(0,now-new Date(2026,7,15)));
+if(left>0)boxes($('count'),left);else{$('t').textContent='سنة سعيدة يا حبيبتي 🎆';$('count').hidden=true}}
+tick();setInterval(tick,1000);
+function drop(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='h';s.textContent=['❤️','✨','🌸'][i%3];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*3+'s';document.body.append(s);setTimeout(()=>s.remove(),9500)}}
+$('env').onclick=()=>{$('env').hidden=$('hint').hidden=true;$('letter').hidden=false;drop(45)};
+const r=['لأن ضحكتكِ أجمل صوت أعرفه','لأنكِ طيبة حتى وأنتِ متعبة','لأنكِ تحاولين ولو كان الأمر صعبًا','لأنني معكِ أكون على طبيعتي','لأنكِ أنتِ، وهذا يكفي'];let k=0;
+$('next').onclick=()=>{$('why').textContent=r[k++%r.length];drop(6)};
+for(let i=0;i<60;i++){const s=document.createElement('i');s.className='s';s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:${Math.random()*3}s`;document.body.append(s)}
+</script></body></html>
